@@ -46,6 +46,35 @@ public:
             return nextIndex >= 0 && nextIndex < array_.size_;
         }
 
+        //Разыменование
+        T& operator*() const {
+            assert(isValid());
+            return array_[index_];
+        }
+
+        //Префиксный ++
+        Iterator& operator++() {
+            assert(isValid());
+            index_ += step_;
+            return *this;
+        }
+
+        //Постфиксный ++
+        Iterator operator++(int) {
+            Iterator previous = *this;
+            ++(*this);
+            return previous;
+        }
+
+        bool operator==(const Iterator& other) const {
+            return &array_ == &other.array_
+                && index_ == other.index_ && step_ == other.step_;
+        }
+
+        bool operator!=(const Iterator& other) const {
+            return !(*this == other);
+        }
+
     private:
         //Проверка
         bool isValid() const {
@@ -79,7 +108,32 @@ public:
             const int nextIndex = index_ + step_;
             return nextIndex >= 0 && nextIndex < array_.size_;
         }
-        //-set
+        
+        const T& operator*() const {
+            return get();
+        }
+
+        ConstIterator& operator++() {
+            assert(isValid());
+            index_ += step_;
+            return *this;
+        }
+
+        ConstIterator operator++(int) {
+            ConstIterator previous = *this;
+            ++(*this);
+            return previous;
+        }
+
+        bool operator==(const ConstIterator& other) const {
+            return &array_ == &other.array_
+                && index_ == other.index_ && step_ == other.step_;
+        }
+
+        bool operator!=(const ConstIterator& other) const {
+            return !(*this == other);
+        }
+
     private:
         //Проверка текущего эллемента
         bool isValid() const {
@@ -96,6 +150,13 @@ public:
     //Возвращает итератор, указывающий на последний элемент массива. При помощи такого итератора массив можно обойти в обратном порядке: от последнего элемента к первому
     Iterator reverseIterator() { return Iterator(*this, size_ - 1, -1); }
     ConstIterator reverseIterator() const { return ConstIterator(*this, size_ - 1, -1); }
+
+    Iterator begin() { return iterator(); }
+    Iterator end() { return Iterator(*this, size_, 1); }
+    ConstIterator begin() const { return iterator(); }
+    ConstIterator end() const { return ConstIterator(*this, size_, 1); }
+    ConstIterator cbegin() const { return begin(); }
+    ConstIterator cend() const { return end(); }
 
     Array() : Array(8) {} //Конструктор по умолчанию
 
@@ -122,7 +183,7 @@ public:
             throw;
         }
     }
-
+    
     //Перемещение
     //std::move(a) xvalue
     Array(Array&& other) noexcept
