@@ -7,7 +7,6 @@
 
 int main() {
     constexpr int experiments = 100000;
-    // The same horizontal scale for all six charts: one # = 0.5 percentage points.
     constexpr double percentPerMark = 0.5;
     const std::string specifications[] = {
         "1d6", "2d6", "3d6", "1d10", "2d10", "3d10"

@@ -22,7 +22,6 @@ DiceGroup readCube(const std::string& text) {
         int value = 0;
         input >> sign;
 
-        // After the sign there must be digits, not another sign.
         int next = input.peek();
         if ((sign != '+' && sign != '-') || next < '0' || next > '9' ||
             !(input >> value)) {
@@ -95,7 +94,6 @@ std::string toString(const std::vector<DiceGroup>& groups) {
 
 //
 int dice(const std::vector<DiceGroup>& groups) {
-    // Initialized once, not before every roll.
     static std::mt19937 generator(std::random_device{}());
     long long total = 0;
 
